@@ -19,9 +19,9 @@ export default function SignupForm() {
       SignupSchema.parse(formData);
     } catch (err) {
       if (err instanceof z.ZodError) {
-        const fieldErrors: any = {};
-        (err as any).errors.forEach((e: any) => {
-          if (e.path[0]) fieldErrors[e.path[0]] = e.message;
+        const fieldErrors: Record<string, string> = {};
+        err.issues.forEach((e) => {
+          if (e.path[0]) fieldErrors[String(e.path[0])] = e.message;
         });
         setErrors(fieldErrors);
         return;

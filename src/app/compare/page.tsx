@@ -72,14 +72,14 @@ export default function ComparePage() {
   }
 
   // Helpers to safely get lowest fee and highest placement
-  const getMinFee = (college: any) => {
+  const getMinFee = (college: College) => {
     const courses = college.courses || [];
     if (courses.length === 0) return "N/A";
     const min = Math.min(...courses.map((c: Course) => c.feesPerYear));
     return `₹${(min / 100000).toFixed(1)}L`;
   };
 
-  const getMaxPlacement = (college: any) => {
+  const getMaxPlacement = (college: College) => {
     const placements = college.placements || [];
     if (placements.length === 0) return "N/A";
     const max = Math.max(...placements.map((p: Placement) => p.highestPackageLpa));

@@ -16,8 +16,8 @@ export async function GET(req: NextRequest) {
     const minFee = minFeeParam ? parseFloat(minFeeParam) : undefined;
     const maxFee = maxFeeParam ? parseFloat(maxFeeParam) : undefined;
 
-    const sortBy = (searchParams.get("sortBy") as any) || "rating";
-    const sortOrder = (searchParams.get("sortOrder") as any) || "desc";
+    const sortBy = (searchParams.get("sortBy") as "rating" | "establishedYear" | "name" | "fees" | null) || "rating";
+    const sortOrder = (searchParams.get("sortOrder") as "asc" | "desc" | null) || "desc";
 
     const pageParam = searchParams.get("page");
     const limitParam = searchParams.get("limit");

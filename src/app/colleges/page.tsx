@@ -2,6 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 import { collegeService } from "@/services/college.service";
 import { CollegeFilters as ICollegeFilters } from "@/repositories/college.repository";
+import { College } from "@/types/college";
 import CollegeGrid from "@/components/colleges/CollegeGrid";
 import CollegeFilters from "@/components/colleges/CollegeFilters";
 import Pagination from "@/components/colleges/Pagination";
@@ -24,7 +25,7 @@ export default async function CollegesPage({
     search: typeof resolvedParams.search === "string" ? resolvedParams.search : undefined,
     location: typeof resolvedParams.location === "string" ? resolvedParams.location : undefined,
     category: typeof resolvedParams.category === "string" ? resolvedParams.category : undefined,
-    sortBy: (typeof resolvedParams.sortBy === "string" ? resolvedParams.sortBy : "rating") as any,
+    sortBy: (typeof resolvedParams.sortBy === "string" ? resolvedParams.sortBy : "rating") as "rating" | "establishedYear" | "name" | "fees",
     sortOrder: "desc",
     page: typeof resolvedParams.page === "string" ? parseInt(resolvedParams.page, 10) : 1,
     limit: 9, // 9 items per page (3x3 grid)
@@ -54,7 +55,7 @@ export default async function CollegesPage({
               <p>Showing page {page} of {totalPages || 1}</p>
             </div>
             
-            <CollegeGrid colleges={colleges as any} />
+            <CollegeGrid colleges={colleges as College[]} />
             
             <Pagination currentPage={page} totalPages={totalPages} />
           </div>

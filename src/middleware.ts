@@ -22,12 +22,12 @@ export function middleware(request: NextRequest) {
   if (isProtectedPage && !token) {
     const url = new URL("/login", request.url);
     url.searchParams.set("callbackUrl", pathname);
-    return NextResponse.Redirect(url);
+    return NextResponse.redirect(url);
   }
 
   // 3. If trying to access auth pages (login/signup) with an active token, redirect to dashboard
   if (isAuthPage && token) {
-    return NextResponse.Redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
   return NextResponse.next();

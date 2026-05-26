@@ -3,9 +3,9 @@ import { ZodError } from "zod";
 
 export class AppError extends Error {
   public statusCode: number;
-  public errors?: any;
+  public errors?: Record<string, unknown> | undefined;
 
-  constructor(message: string, statusCode: number = 500, errors?: any) {
+  constructor(message: string, statusCode: number = 500, errors?: Record<string, unknown>) {
     super(message);
     this.name = "AppError";
     this.statusCode = statusCode;

@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { collegeService } from "@/services/college.service";
+import { College } from "@/types/college";
 import SearchBar from "@/components/colleges/SearchBar";
 import CollegeGrid from "@/components/colleges/CollegeGrid";
 import { ArrowRight, Trophy, Users, BookOpen } from "lucide-react";
@@ -70,7 +71,7 @@ export default async function HomePage() {
             </Link>
           </div>
           
-          <CollegeGrid colleges={topColleges as any} />
+          <CollegeGrid colleges={topColleges as College[]} />
           
           <div className="mt-10 sm:hidden flex justify-center">
             <Link 

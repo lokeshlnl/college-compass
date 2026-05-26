@@ -14,7 +14,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     }
 
-    const user = verifyToken(token) as any;
+    const user = verifyToken(token);
     if (!user) {
       return NextResponse.json({ success: false, message: "Invalid token" }, { status: 401 });
     }
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
     }
 
-    const user = verifyToken(token) as any;
+    const user = verifyToken(token);
     if (!user) {
       return NextResponse.json({ success: false, message: "Invalid token" }, { status: 401 });
     }

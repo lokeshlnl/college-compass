@@ -50,26 +50,20 @@ export class CollegeRepository {
 
     // Filter by course fees
     if (minFee !== undefined || maxFee !== undefined) {
-      const feeFilter: Prisma.CourseListRelationFilter = {
+      const feesPerYearFilter: Prisma.IntFilter = {};
+
+      if (minFee !== undefined) {
+        feesPerYearFilter.gte = minFee;
+      }
+      if (maxFee !== undefined) {
+        feesPerYearFilter.lte = maxFee;
+      }
+
+      where.courses = {
         some: {
-          feesPerYear: {},
+          feesPerYear: feesPerYearFilter,
         },
       };
-
-      if (minFee !== undefined && feeFilter.some) {
-        feeFilter.some.feesPerYear = {
-          ...feeFilter.some.feesPerYear,
-          gte: minFee,
-        };
-      }
-      if (maxFee !== undefined && feeFilter.some) {
-        feeFilter.some.feesPerYear = {
-          ...feeFilter.some.feesPerYear,
-          lte: maxFee,
-        };
-      }
-
-      where.courses = feeFilter;
     }
 
     // Build orderBy conditions

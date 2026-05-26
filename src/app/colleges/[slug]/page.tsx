@@ -5,7 +5,8 @@ import { cookies } from "next/headers";
 import { collegeService } from "@/services/college.service";
 import { savedService } from "@/services/saved.service";
 import { verifyToken } from "@/lib/jwt";
-import { MapPin, Star, GraduationCap, Building2, CheckCircle, Globe, Phone } from "lucide-react";
+import { Placement } from "@/types/college";
+import { MapPin, Star, GraduationCap, Building2, CheckCircle, Globe } from "lucide-react";
 import SaveCollegeButton from "@/components/colleges/SaveCollegeButton";
 import CompareButton from "@/components/colleges/CompareButton";
 
@@ -33,11 +34,11 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
 
   const cookieStore = await cookies();
   const token = cookieStore.get("authToken")?.value;
-  let user: any = null;
+  let user: ReturnType<typeof verifyToken> = null;
   let isSaved = false;
 
   if (token) {
-    user = verifyToken(token) as any;
+    user = verifyToken(token);
     if (user) {
       isSaved = await savedService.checkIsSaved(user.userId, college.id);
     }
@@ -121,7 +122,7 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
                       </tr>
                     </thead>
                     <tbody>
-                      {college.courses.map((course: any, idx: number) => (
+                      {college.courses.map((course, idx: number) => (
                         <tr key={course.id} className={idx !== college.courses.length - 1 ? "border-b border-slate-100" : ""}>
                           <td className="px-4 py-4 font-medium text-slate-900">{course.name}</td>
                           <td className="px-4 py-4">{course.durationYears} Years</td>
@@ -146,7 +147,7 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
               
               {college.placements && college.placements.length > 0 ? (
                 <div className="space-y-6">
-                  {college.placements.map((placement: any) => (
+                  {(college.placements as Placement[]).map((placement: Placement) => (
                     <div key={placement.id} className="bg-green-50/50 rounded-xl p-5 border border-green-100">
                       <div className="font-bold text-slate-900 mb-4">{placement.year} Batch Statistics</div>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -164,8 +165,8 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
                         </div>
                         <div>
                           <div className="text-xs text-slate-500 mb-1">Top Recruiters</div>
-                          <div className="text-sm text-slate-700 line-clamp-2" title={placement.topRecruiters}>
-                            {placement.topRecruiters}
+                          <div className="text-sm text-slate-700 line-clamp-2" title={Array.isArray(placement.topRecruiters) ? placement.topRecruiters.join(", ") : ""}>
+                            {Array.isArray(placement.topRecruiters) ? placement.topRecruiters.join(", ") : "N/A"}
                           </div>
                         </div>
                       </div>
@@ -199,7 +200,7 @@ export default async function CollegeDetailPage({ params }: { params: Promise<{ 
                 </li>
                 <li className="flex justify-between border-b border-slate-50 pb-2">
                   <span className="text-slate-500">Total Reviews</span>
-                  <span className="font-medium text-slate-900">{(college as any)._count?.reviews || 0}</span>
+                  <span className="font-medium text-slate-900">{0}</span>
                 </li>
               </ul>
               

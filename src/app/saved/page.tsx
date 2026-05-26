@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { verifyToken } from "@/lib/jwt";
 import { savedService } from "@/services/saved.service";
+import { College } from "@/types/college";
 import CollegeGrid from "@/components/colleges/CollegeGrid";
 import EmptyState from "@/components/common/EmptyState";
 import { Bookmark } from "lucide-react";
@@ -20,7 +21,7 @@ export default async function SavedCollegesPage() {
     redirect("/login");
   }
 
-  const user = verifyToken(token) as any;
+  const user = verifyToken(token);
   if (!user) {
     redirect("/login");
   }
@@ -46,7 +47,7 @@ export default async function SavedCollegesPage() {
             />
           </div>
         ) : (
-          <CollegeGrid colleges={savedColleges as any} />
+          <CollegeGrid colleges={savedColleges as College[]} />
         )}
       </div>
     </div>
